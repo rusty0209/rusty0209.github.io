@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rusty Parker, machine learning engineer</title>
+<meta name="claude:search" content="Personal portfolio website for Rusty Parker, a machine learning engineer working on search relevance and LLM evaluation. It has a query rewrite example, a sortable list of projects, experience, skills, education and contact details.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fc;--ink:#17204a;--soft:#4d5678;--line:#d5dbea;--box:#fff;--link:#2b46c9;--mark:#ffe45c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#11172f;--ink:#edf0fb;--soft:#aeb6d6;--line:#2d365c;--box:#19213f;--link:#9db0ff;--mark:#6b5a00}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#11172f;--ink:#edf0fb;--soft:#aeb6d6;--line:#2d365c;--box:#19213f;--link:#9db0ff;--mark:#6b5a00}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.6 "Source Sans 3",system-ui,sans-serif}
+main{max-width:52rem;margin:auto;padding:1.5rem 1.25rem 4rem}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2.6rem,8vw,4.6rem);font-weight:800;letter-spacing:-.02em;margin:3rem 0 1rem}
+h2{font-size:1.9rem;margin:4.5rem 0 1rem}
+h3{font-size:1.2rem;font-weight:500}
+p{margin:.4rem 0;max-width:40rem}
+a{color:var(--link)}
+nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+mark{background:var(--mark);color:inherit;padding:0 .15em}
+.demo{margin-top:2.5rem;background:var(--box);border:2px solid var(--ink);border-radius:2rem;padding:1.1rem 1.5rem}
+.demo q{display:block;font-size:1.35rem}
+button{font:600 1rem "Source Sans 3",system-ui,sans-serif;background:var(--box);color:var(--ink);border:1px solid var(--ink);border-radius:2rem;padding:.35rem 1rem;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+ol,ul{padding:0;margin:0;list-style:none}
+.work li,.job{border-top:1px solid var(--line);padding:1.2rem 0}
+small{color:var(--soft);font-size:.95rem}
+dt{font-weight:600;margin-top:.8rem}dd{margin:0;color:var(--soft)}
+/* Mesh gradient with outline UI */
+:root{--m1:#ffc4dd;--m2:#b9d4ff;--m3:#c5f3df;--m4:#e0ccff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--m1:#4a1f4d;--m2:#1d3473;--m3:#103f45;--m4:#33236b}}
+:root[data-theme="dark"]{--m1:#4a1f4d;--m2:#1d3473;--m3:#103f45;--m4:#33236b}
+body{background:radial-gradient(at 10% 12%,var(--m1),transparent 55%),radial-gradient(at 88% 4%,var(--m2),transparent 55%),radial-gradient(at 78% 62%,var(--m3),transparent 50%),radial-gradient(at 20% 70%,var(--m4),transparent 50%),var(--bg);background-size:100% 52rem;background-repeat:no-repeat;background-color:var(--bg)}
+nav a,button{border:1.5px solid var(--ink);border-radius:2rem;background:transparent}
+nav{gap:.5rem}
+nav a{color:var(--ink);text-decoration:none;padding:.15rem .9rem}
+nav a:hover,button:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.demo{background:transparent;border-width:1.5px}
+.work li,.job{border:1.5px solid var(--line);border-radius:1.5rem;padding:1.2rem 1.4rem;margin-bottom:.9rem}
+.work li:hover{border-color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+
+<h1>Rusty Parker builds search that understands the question.</h1>
+<p>I’m a machine learning engineer in San Diego. I spent three years on search relevance at ServiceNow, working on ranking, query rewriting and LLM-based evaluation.</p>
+
+<div class="demo">
+<small id="state">What someone types, mid-conversation</small>
+<q id="query" aria-live="polite">How do I fix it?</q>
+<button id="rewrite">Rewrite the query</button>
+</div>
+
+<h2 id="work">Selected work</h2>
+<p><button data-sort="rank" aria-pressed="true">Most relevant</button> <button data-sort="year" aria-pressed="false">Newest</button></p>
+<ol class="work" id="list">
+<li data-rank="1" data-year="2024"><h3>Conversational query rewriting</h3><small>2024, co-lead</small><p>Turned follow-up messages into standalone search queries. I invented the <mark>Q2Q metric</mark> and a rewrite microjudge to evaluate them, and drove major prompt design changes.</p></li>
+<li data-rank="2" data-year="2026"><h3>Popularity and freshness reranking</h3><small>2025 to 2026</small><p>Boosted useful, popular content without burying new or unviewed articles, <mark>improving recall by 10%</mark>.</p></li>
+<li data-rank="3" data-year="2025"><h3>LLM relevance labeling and evaluation</h3><small>2023 to 2025</small><p>Used LLMs to label and judge search results, studied where they disagreed with ground truth, and automated precision, recall, MRR and NDCG reporting.</p></li>
+<li data-rank="4" data-year="2024.5"><h3>Learning-to-rank and neural reranking</h3><small>2023 to 2024</small><p>Built rankers with RankSVM, LambdaMART and pairwise PyTorch models, using lexical and semantic features.</p></li>
+<li data-rank="5" data-year="2026.2"><h3>Multi-source search evaluation</h3><small>2026</small><p>Compared experiments across knowledge, catalog, incident, skill and external sources using clicks, LLM judgments and Hit@K.</p></li>
+<li data-rank="6" data-year="2026.3"><h3>Learning from search behavior</h3><small>2026</small><p>Mined sessions to find how people rephrase queries, and which documents they repeatedly reach, as new search signals.</p></li>
+<li data-rank="7" data-year="2023"><h3>LLM serving</h3><small>2023</small><p>Served Falcon 180B, Mistral and Llama 2 70B with FastAPI, Docker and AWS SageMaker JumpStart.</p></li>
+</ol>
+
+<h2 id="experience">Experience</h2>
+<div class="job"><h3>Machine Learning Engineer, ServiceNow</h3><small>June 2023 to September 2026, San Diego</small><p>Search ranking, query understanding, evaluation tooling and automated feature vector generation.</p></div>
+<div class="job"><h3>Associate Software Engineer, ServiceNow</h3><small>September 2022 to June 2023, San Diego</small><p>Removed idle caches from the platform layer and proved the value with JMeter simulations.</p></div>
+<div class="job"><h3>Software Engineering Intern, ServiceNow</h3><small>June to September 2021, remote</small><p>Reworked UI components with React, REST APIs and SQL, reducing code debt.</p></div>
+<div class="job"><h3>Undergraduate Research Assistant, Cornell University</h3><small>Spring 2020 to spring 2021</small><p>Built a variational quantum algorithm for nonlinear PDEs in Cirq, and worked with IBM to run it in Qiskit.</p></div>
+
+<h2 id="skills">Skills</h2>
+<dl>
+<dt>Search and retrieval</dt><dd>Reranking, BM25, embeddings, reciprocal rank fusion, query rewriting, offline evaluation</dd>
+<dt>LLMs and machine learning</dt><dd>Data labeling, LLM-as-judge, prompt tuning, PyTorch, scikit-learn, dataset curation</dd>
+<dt>Engineering</dt><dd>Python, Java, JavaScript, React, FastAPI, Docker, SageMaker, GraphQL, SQL, Git</dd>
+</dl>
+
+<h2 id="education">Education and projects</h2>
+<p><b>Virginia Tech:</b> Applied Agentic AI: Systems Design and Impact (current)</p>
+<p><b>NYU Tandon:</b> graduate studies (current)</p>
+<p><b>Cornell University:</b> BS in Computer Science, 2022. Dean’s List, GPA 3.65.</p>
+<p>Winner of a 2021 ML competition predicting COVID hospitalization rates. Other projects include NYC crime rate prediction, an OCaml Pokemon game with an AI opponent, and an Android ventilator interface for The Ventilator Project.</p>
+
+<h2 id="contact">Contact</h2>
+<p>Email me at <a href="mailto:rusty0209@gmail.com">rusty0209@gmail.com</a>.</p>
+</main>
+<script>
+const q=document.getElementById('query'),s=document.getElementById('state'),b=document.getElementById('rewrite');
+let done=false;
+b.onclick=()=>{done=!done;
+q.innerHTML=done?'How do I fix <mark>the ServiceNow plugin installation</mark>?':'How do I fix it?';
+s.textContent=done?'What the search engine should receive':'What someone types, mid-conversation';
+b.textContent=done?'Show the original':'Rewrite the query'};
+const list=document.getElementById('list');
+document.querySelectorAll('[data-sort]').forEach(btn=>btn.onclick=()=>{
+const k=btn.dataset.sort;
+[...list.children].sort((a,c)=>k==='rank'?a.dataset.rank-c.dataset.rank:c.dataset.year-a.dataset.year).forEach(li=>list.append(li));
+document.querySelectorAll('[data-sort]').forEach(x=>x.setAttribute('aria-pressed',x===btn))});
+</script>
+</body>
+</html>
