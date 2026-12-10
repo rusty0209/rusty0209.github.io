@@ -46,7 +46,8 @@ export default defineConfig(({ command }) => {
       atoms(),
       ensureBuildOutDir(),
       Sitemap({
-        hostname: 'https://atoms.template.com',
+        // The site is published as a GitHub Pages user site, served from the domain root.
+        hostname: process.env.SITE_URL ?? 'https://rusty0209.github.io',
         lastmod: getSitemapLastmod(),
         readable: true,
         generateRobotsTxt: true,
